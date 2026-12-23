@@ -1,6 +1,8 @@
 electron-app/node_modules/
+node_modules/
 
 dist/
+*.local
 
 HELP.md
 target/
@@ -39,7 +41,6 @@ build/
 ### Security ###
 dump.rdb
 .conf
-config
 .env
 *.log
 /.idea/
