@@ -1,0 +1,72 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import "tailwindcss";
+/* Di layer components supaya utility Tailwind bisa mengubah ukuran ikon. */
+@import "@fortawesome/fontawesome-free/css/all.min.css" layer(components);
+
+@theme {
+  --font-sans: "Poppins", sans-serif;
+  --font-control: "Outfit", sans-serif;
+
+  --color-primary: white;
+  --color-secondary: #eb0029;
+  /* Merah pada tombol dan pesan error halaman publik; sedikit beda dari secondary. */
+  --color-accent: #ec0029;
+
+  --color-background-primary: white;
+  --color-background-secondary: #f8fafc;
+
+  --color-font-primary: rgb(29, 41, 57);
+  --color-font-secondary: rgb(102, 112, 133);
+  --color-font-menu: rgb(52, 64, 84);
+
+  --color-border: #dde1e5;
+
+  --color-hover: #f1f3f6;
+  --color-hover-close: #fee2e2;
+  --color-close: #dc2626;
+
+  --color-hover-edit: #dbeafe;
+  --color-edit: #1d4ed8;
+}
+
+/* Mengembalikan bawaan browser yang diubah Preflight, supaya ukuran elemen sama
+   dengan versi lama. */
+@layer base {
+  html {
+    line-height: normal;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Latar dashboard ada di body supaya tetap penuh saat isinya lebih lebar dari layar. */
+  body:has([data-dashboard]) {
+    background-color: var(--color-background-secondary);
+  }
+
+  input,
+  textarea,
+  button {
+    font: 400 13.3333px / normal var(--font-control);
+  }
+
+  input,
+  textarea {
+    box-sizing: content-box;
+    background-color: white;
+  }
+
+  ::placeholder {
+    color: #757575;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  img {
+    max-width: none;
+  }
+}
